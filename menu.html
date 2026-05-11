@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Menu Van Gogh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: url("https://uploads8.wikiart.org/images/vincent-van-gogh/the-starry-night-1889(1).jpg") center/cover fixed no-repeat;
+    font-family: "Cinzel", serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 7, 4, 0.55);
+    backdrop-filter: blur(6px);
+    z-index: -1;
+}
+
+.header {
+    width: 100%;
+    padding: 25px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f5e6c8;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-shadow: 0 0 18px #d4b46a;
+}
+
+.menu {
+    display: flex;
+    gap: 40px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #f5e6c8;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #ffd34d;
+    text-shadow: 0 0 10px #ffd34d;
+}
+
+.hero {
+    margin-top: 160px;
+    width: 100%;
+    padding-left: 80px;
+}
+
+.hero h1 {
+    font-size: 4.6rem;
+    color: #f5e6c8;
+    text-shadow: 0 0 25px #a07c2c;
+    animation: fadein 2s ease forwards;
+}
+
+@keyframes fadein {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    margin: 80px 0 20px 60px;
+    font-size: 2.6rem;
+    color: #f5e6c8;
+    text-shadow: 0 0 12px #a07c2c;
+}
+
+.desc {
+    margin: 0 60px 40px;
+    font-size: 1.2rem;
+    color: #e8d7b3;
+    max-width: 900px;
+    line-height: 1.6;
+    font-family: "Montserrat", sans-serif;
+}
+
+.cards {
+    display: flex;
+    gap: 40px;
+    padding: 0 60px 80px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 300px;
+    height: 420px;
+    background: rgba(17, 21, 34, 0.75);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #d4b46a33;
+    backdrop-filter: blur(6px);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px #d4b46a55;
+}
+
+.card img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 20px;
+    font-size: 1.3rem;
+    color: #f5e6c8;
+}
+
+/* ZOOM OPERA */
+.zoom-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.zoom-img {
+    width: 40%;
+    border-radius: 12px;
+    box-shadow: 0 0 40px #000;
+    transform: scale(0.6);
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.zoom-info {
+    width: 30%;
+    color: #f5e6c8;
+    font-family: "Montserrat", sans-serif;
+    margin-left: 40px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: 0.4s ease;
+}
+
+.zoom-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.zoom-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.footer {
+    width: 100%;
+    padding: 40px;
+    text-align: center;
+    color: #d4b46a;
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="header">
+    <div class="logo">VAN GOGH</div>
+    <div class="menu">
+        <a href="#opere">Opere</a>
+        <a href="#tecniche">Tecniche</a>
+        <a href="#biografia">Biografia</a>
+        <a href="#galleria">Galleria</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Il Mondo di Vincent</h1>
+</div>
+
+<h2 class="section-title" id="opere">Opere</h2>
+<p class="desc">
+Le opere di Van Gogh rappresentano un universo emotivo in continua esplosione. I suoi colori caldi – gialli intensi, aranci profondi – convivono con blu freddi e verdi vibranti, creando contrasti che raccontano la sua anima tormentata. Ogni quadro è un frammento di vita, un grido, una poesia dipinta con pennellate vive e materiche.
+</p>
+
+<div class="cards">
+
+    <div class="card" data-title="Notte Stellata" data-img="https://th.bing.com/th/id/OIP.S8p5jX4CSxcpsBqXpzYExAHaF3?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" data-desc="Dipinta nel 1889, Notte Stellata è una delle opere più iconiche della storia dell’arte. I colori freddi del cielo – blu profondi e neri vellutati – si intrecciano con vortici luminosi di giallo e bianco. Van Gogh dipinge ciò che vede e ciò che sente: un cielo che respira, che si muove, che vibra. La pennellata è spessa, energica, quasi musicale.">
+        <img src="https://th.bing.com/th/id/OIP.S8p5jX4CSxcpsBqXpzYExAHaF3?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+        <h3>Notte Stellata</h3>
+    </div>
+
+    <div class="card" data-title="Girasoli" data-img="https://uploads0.wikiart.org/images/vincent-van-gogh/sunflowers-1888.jpg" data-desc="Realizzati nel 1888, i Girasoli sono un’esplosione di colori caldi: gialli intensi, ocra, arancio. Van Gogh usa pennellate spesse e curve per dare vita ai fiori, rendendoli quasi vivi. L’opera rappresenta la gratitudine, la luce, la speranza. È un simbolo della sua amicizia con Gauguin.">
+        <img src="https://uploads0.wikiart.org/images/vincent-van-gogh/sunflowers-1888.jpg">
+        <h3>Girasoli</h3>
+    </div>
+
+    <div class="card" data-title="Iris" data-img="https://uploads0.wikiart.org/images/vincent-van-gogh/irises-1889.jpg" data-desc="Gli Iris, dipinti nel 1889, mostrano l’amore di Van Gogh per la natura. I colori freddi – blu e viola – dominano la scena, mentre il verde delle foglie crea equilibrio. La pennellata è morbida ma decisa, e ogni fiore sembra muoversi nel vento.">
+        <img src="https://uploads0.wikiart.org/images/vincent-van-gogh/irises-1889.jpg">
+        <h3>Iris</h3>
+    </div>
+
+</div>
+
+<h2 class="section-title" id="tecniche">Tecniche</h2>
+<p class="desc">
+Van Gogh dipingeva con una forza quasi fisica. Usava colori puri, spesso spremuti direttamente dal tubetto, creando strati spessi che catturano la luce. Le sue pennellate curve seguono il ritmo delle emozioni: non imitano la realtà, la trasformano. La sua tecnica è un’energia viva sulla tela.
+</p>
+
+<h2 class="section-title" id="biografia">Biografia</h2>
+<p class="desc">
+Nato nel 1853 nei Paesi Bassi, Van Gogh visse una vita intensa e tormentata. In soli dieci anni produsse oltre duemila opere. La sua sensibilità estrema lo portò a soffrire, ma anche a creare capolavori che oggi sono considerati immortali. Morì nel 1890, lasciando un’eredità artistica senza precedenti.
+</p>
+
+<h2 class="section-title" id="galleria">Galleria</h2>
+<p class="desc">
+Una raccolta visiva delle sue creazioni più iconiche: paesaggi, ritratti, nature morte e visioni che hanno cambiato per sempre la storia dell’arte.
+</p>
+
+<div class="cards">
+    <div class="card" data-title="La Camera di Arles" data-img="https://th.bing.com/th/id/R.f84aa820f2cacb5f072919d9ca5ac9d1?rik=sGu87ot3SZH%2f0g&riu=http%3a%2f%2fwww.paintingmania.com%2farts%2fvincent-van-gogh%2fmedium%2fvincents-bedroom-arles-1889-6_4767.jpg&ehk=ovN3L%2bq%2f9sx01ES3HIjwF8aEmQirRicapX8xjpdVJbk%3d&risl=&pid=ImgRaw&r=0" data-desc="Dipinta nel 1888, La Camera di Arles rappresenta il rifugio di Van Gogh. I colori caldi e freddi si alternano creando un’atmosfera intima e malinconica.">
+        <img src="https://th.bing.com/th/id/R.f84aa820f2cacb5f072919d9ca5ac9d1?rik=sGu87ot3SZH%2f0g&riu=http%3a%2f%2fwww.paintingmania.com%2farts%2fvincent-van-gogh%2fmedium%2fvincents-bedroom-arles-1889-6_4767.jpg&ehk=ovN3L%2bq%2f9sx01ES3HIjwF8aEmQirRicapX8xjpdVJbk%3d&risl=&pid=ImgRaw&r=0">
+        <h3>La Camera di Arles</h3>
+    </div>
+
+    <div class="card" data-title="Campo di Grano con Corvi" data-img="https://uploads0.wikiart.org/images/vincent-van-gogh/wheatfield-with-crows-1890.jpg" data-desc="Opera del 1890, spesso interpretata come un presagio della sua fine. I colori caldi del grano contrastano con il cielo scuro e i corvi in volo.">
+        <img src="https://uploads0.wikiart.org/images/vincent-van-gogh/wheatfield-with-crows-1890.jpg">
+        <h3>Campo di Grano con Corvi</h3>
+    </div>
+    </div>
+</div>
+
+<div class="zoom-bg" id="zoom">
+    <img class="zoom-img" id="zoomImg">
+    <div class="zoom-info" id="zoomInfo">
+        <div class="zoom-title" id="zoomTitle"></div>
+        <div class="zoom-text" id="zoomText"></div>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Museo Virtuale Van Gogh – Creato da Prabhnoor Singh
+</div>
+
+<script>
+const cards = document.querySelectorAll(".card");
+const zoom = document.getElementById("zoom");
+const zoomImg = document.getElementById("zoomImg");
+const zoomTitle = document.getElementById("zoomTitle");
+const zoomText = document.getElementById("zoomText");
+const zoomInfo = document.getElementById("zoomInfo");
+
+cards.forEach(card => {
+    card.addEventListener("click", () => {
+        zoom.style.display = "flex";
+        zoomImg.src = card.dataset.img;
+        zoomTitle.textContent = card.dataset.title;
+        zoomText.textContent = card.dataset.desc;
+
+        setTimeout(() => {
+            zoomImg.style.transform = "scale(1)";
+            zoomImg.style.opacity = "1";
+            zoomInfo.style.opacity = "1";
+            zoomInfo.style.transform = "translateX(0)";
+        }, 50);
+    });
+});
+
+zoom.addEventListener("click", () => {
+    zoomImg.style.transform = "scale(0.6)";
+    zoomImg.style.opacity = "0";
+    zoomInfo.style.opacity = "0";
+    zoomInfo.style.transform = "translateX(40px)";
+
+    setTimeout(() => {
+        zoom.style.display = "none";
+    }, 300);
+});
+</script>
+
+</body>
+</html>

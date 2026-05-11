@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Van Gogh DA Prabhnoor</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #2a1c0f 0%, #0a0704 100%);
+    font-family: "Cinzel", serif;
+    background-color: #0a0704;
+}
+
+.sfondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    z-index: -1;
+    opacity: 0.75;
+}
+
+.sfondo div {
+    background-size: cover;
+    background-position: center;
+    filter: sepia(0.6) brightness(0.55) contrast(1.3);
+    animation: movimento 14s infinite alternate ease-in-out;
+}
+
+.sfondo div:nth-child(1) {
+    background-image: url("https://th.bing.com/th/id/R.0be64cbd40bc6a6d59c7068461314430?rik=9rzvfS%2bchBl%2bDA&pid=ImgRaw&r=0");
+}
+
+.sfondo div:nth-child(2) {
+    background-image: url("https://121clicks.com/wp-content/uploads/2025/11/famous-van-ghogh-paintings-09.jpg");
+}
+
+.sfondo div:nth-child(3) {
+    background-image: url("https://tse4.mm.bing.net/th/id/OIP.33EHx_RJx9zfrSkCWwoiJQHaJs?rs=1&pid=ImgDetMain&o=7&rm=3");
+}
+
+.sfondo div:nth-child(4) {
+    background-image: url("https://uploads0.wikiart.org/images/vincent-van-gogh/self-portrait-as-an-artist-1888.jpg");
+}
+
+@keyframes movimento {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+.titolo {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    color: #f5e6c8;
+    letter-spacing: 6px;
+    text-align: center;
+    text-shadow: 0 0 20px #d4b46a, 0 0 40px #a07c2c;
+    animation: apparizione 2.5s ease forwards, bagliore 4s infinite alternate ease-in-out;
+    cursor: pointer;
+    transition: transform 0.8s ease, text-shadow 0.8s ease;
+}
+
+.titolo:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    text-shadow: 0 0 50px #f5e6c8, 0 0 90px #d4b46a;
+}
+
+.titolo:active {
+    animation: sparizione 1.2s ease forwards;
+}
+
+@keyframes sparizione {
+    0% { opacity: 1; filter: blur(0px); transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.4; filter: blur(4px); transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 0; filter: blur(12px); transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@keyframes apparizione {
+    0% { opacity: 0; transform: translate(-50%, -60%) scale(0.8); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes bagliore {
+    0% { text-shadow: 0 0 20px #d4b46a; }
+    100% { text-shadow: 0 0 50px #f5e6c8; }
+}
+
+.nome {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    font-size: 1.3rem;
+    color: #e8d7b3;
+    letter-spacing: 4px;
+    animation: sigillo 4s infinite alternate ease-in-out, fadein 4s ease forwards;
+    text-shadow: 0 0 10px #b08a3c;
+    cursor: pointer;
+    transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+}
+
+.nome:active {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate(-50%, 0) scale(1.3);
+}
+
+@keyframes sigillo {
+    0% { transform: translate(-50%, 0) scale(1); }
+    100% { transform: translate(-50%, 0) scale(1.1); }
+}
+
+@keyframes fadein {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sfondo">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+</div>
+
+<h1 class="titolo" id="goTitle">Vincent Willem van Gogh</h1>
+
+<h2 class="nome" id="goMenu">Prabhnoor Singh</h2>
+
+<script>
+    document.getElementById("goTitle").addEventListener("click", () => {
+    setTimeout(() => {
+        window.location.href = "menu.html";
+    }, 800);
+});
+
+</script>
+
+</body>
+</html>
